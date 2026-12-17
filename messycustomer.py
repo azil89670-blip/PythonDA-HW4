@@ -19,7 +19,6 @@ df2.loc[~valid_email, 'email'] = np.nan
 
 df2['age'] = pd.to_numeric(df2['age'], errors = 'coerce')
 invalid_age = (df2['age'] > 150) | (df2['age'] < 0)
-print(invalid_age.sum())
 df2.loc[invalid_age, 'age'] = np.nan
 df2['age'] = df2['age'].astype('Int64')
 
@@ -40,15 +39,14 @@ df2['notes'] = df2['notes'].str.replace(r'[\u200b\ufeff]', '', regex=True)
 df2['notes'] = (df2['notes'].str.replace(r'\s+', ' ', regex=True).str.strip())
 df2['notes'] = df2['notes'].replace(['', '?', '-', 'none', 'unknown', ],np.nan)
 
+
 print(df2.describe())
 print(df2.isna().sum())
-
 
 print(df2['age'].mean())
 print(df2['age'].median())
 print(df2['age'].mode())
 print(df2['age'].std())
-
 
 print(df2['order_amount'].mean())
 print(df2['order_amount'].median())
@@ -58,18 +56,12 @@ print(df2['order_amount'].std())
 q1 = df2['order_amount'].quantile(0.25)
 q3 = df2['order_amount'].quantile(0.75)
 iqr = q3 - q1
-
 lower = q1 - 1.5 * iqr
 upper = q3 + 1.5 * iqr
-
 outliers = (df2['order_amount'] < lower) | (df2['order_amount'] > upper)
-
 print(outliers.sum())
 print(df2.loc[outliers, 'order_amount'].value_counts())
-
-
 df3 = df2.loc[df2['order_amount'].between(lower, upper)].copy()
-
 print(df2['order_amount'].describe())
 print(df3['order_amount'].describe())
 
