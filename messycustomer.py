@@ -39,20 +39,23 @@ df2['notes'] = df2['notes'].str.replace(r'[\u200b\ufeff]', '', regex=True)
 df2['notes'] = (df2['notes'].str.replace(r'\s+', ' ', regex=True).str.strip())
 df2['notes'] = df2['notes'].replace(['', '?', '-', 'none', 'unknown', ],np.nan)
 
-
+print('общая описательная статистика')
 print(df2.describe())
+print('количество пропусков')
 print(df2.isna().sum())
 
+print('статистические характеристики возраста')
 print(df2['age'].mean())
 print(df2['age'].median())
 print(df2['age'].mode())
 print(df2['age'].std())
-
+print('статистические характеристики суммы заказа')
 print(df2['order_amount'].mean())
 print(df2['order_amount'].median())
 print(df2['order_amount'].mode())
 print(df2['order_amount'].std())
 
+print('считаем выбросы для order_amount')
 q1 = df2['order_amount'].quantile(0.25)
 q3 = df2['order_amount'].quantile(0.75)
 iqr = q3 - q1
@@ -65,19 +68,21 @@ df3 = df2.loc[df2['order_amount'].between(lower, upper)].copy()
 print(df2['order_amount'].describe())
 print(df3['order_amount'].describe())
 
-
+print('распределение клиентов по странам')
 print(df2['country'].value_counts())
 print(df2['country'].value_counts(normalize=True) * 100)
-
+print('распределение статусов клиентов')
 print(df2['account_status'].value_counts())
 print(df2['account_status'].value_counts(normalize=True) * 100)
 
-
+print('группировка по странам')
 print(df2.groupby('country')['order_amount'].agg(['mean', 'median', 'std']))
+print('группировка по статусу аккаунта')
 print(df2.groupby('account_status')['order_amount'].agg(['mean', 'median', 'std']))
 
-
+print('корреляция возраста и суммы заказа с выбросами')
 print(df2[['age', 'order_amount']].corr())
+print('корреляция возраста и суммы заказа без выбросов')
 print(df3[['age', 'order_amount']].corr())
 
 
@@ -104,5 +109,4 @@ plt.title('Статусы аккаунтов')
 plt.figure()
 sns.scatterplot(data=df3, x='age', y='order_amount', alpha=0.4)
 plt.title('Связь возраста и суммы заказа')
-
 plt.show()
