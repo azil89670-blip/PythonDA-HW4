@@ -40,12 +40,6 @@ df2['notes'] = df2['notes'].str.replace(r'[\u200b\ufeff]', '', regex=True)
 df2['notes'] = (df2['notes'].str.replace(r'\s+', ' ', regex=True).str.strip())
 df2['notes'] = df2['notes'].replace(['', '?', '-', 'none', 'unknown', ],np.nan)
 
-
-
-import matplotlib.pyplot as plt
-import seaborn as sns
-
-
 print(df2.describe())
 print(df2.isna().sum())
 
